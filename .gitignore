@@ -1,5 +1,6 @@
 venv/
 dataset/
+test/
 
 TODO.txt
 draft.ipynb
