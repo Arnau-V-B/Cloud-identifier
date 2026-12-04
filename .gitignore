@@ -1,6 +1,9 @@
 venv/
-dataset/
+dataset/*
 test/
+
+!dataset/combined/metadata.csv
+!dataset/combined/metadata_mod.csv
 
 TODO.txt
 draft.ipynb
