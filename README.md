@@ -1,7 +1,7 @@
 # Cloud Identifier
 
 > [!NOTE]
-> At the moment this is just an experimental hobby project, so there are still a lot of things to polish.
+> At the moment this is just an experimental hobby project, so there are still work in progress and a lot of things to polish.
 
 The purpose of this project is to train a **convolutional neural network (CNN)** with a custom dataset of 2367 cloud images mostly taken from the ground and classified in **11 categories** according *World Meteorological Organization's (WMO)* genera-based classification recommendation: altocumulus (Ac), altostratus (As), cumulonimbus (Cb), cirrocumulus (Cc), cirrus (Ci), cirrostratus (Cs), contrail (Ct), cumulus (Cu), nimbostratus (Ns), stratocumulus (Sc) and stratus (St) (the description of each category is included in **Table 1**). The resulting model should be able to identify the presence of **one or multiple cloud types** from any sky image provided by the user.
 
@@ -38,7 +38,7 @@ The model provided is currently based on the **ResNet** CNN architecture introdu
 
 Provisionally, all the model construction and training is managed through [FastAi](https://github.com/fastai/fastai) python library, as its high level API makes quick experimentation very simple. However, the intention is to develope a much robust and clear code structure with [PyTorch](https://github.com/pytorch/pytorch).
 
-Given the small size of the dataset, a **transfer learning** technique has been used to properly train the model by fine-tuning a pretrained CNN (previously trained on *ImageNet*) for 50 epochs in total (keeping the backbone initially frozen for 5 epochs) and with a base learning rate of the order of 1e-3. In order to improve the flexibility of the model, **data augmentation** (i.e. horizontal flips, random crops, color transformations, etc.) has been applied to the training images and the **loss function has been weighted** with the positive ratios of each category to compensate from any possible label imbalance.
+Given the small size of the dataset, a **transfer learning** technique has been used to properly train the model by fine-tuning a pretrained CNN (previously trained on *ImageNet*) for approximately 10 epochs in total (keeping the backbone initially frozen for 3 epochs) and with a base learning rate of the order of 1e-3. In order to improve the flexibility of the model, **data augmentation** (i.e. horizontal flips, random crops, color transformations, etc.) has been applied to the training images and the **loss function has been weighted** with the positive ratios of each category to compensate from any possible label imbalance.
 
 ## References
 
