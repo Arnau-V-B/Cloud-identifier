@@ -40,8 +40,27 @@ Provisionally, all the model construction and training is managed through [FastA
 
 Given the small size of the dataset, a **transfer learning** technique has been used to properly train the model by fine-tuning a pretrained CNN (previously trained on *ImageNet*) for approximately 10 epochs in total (keeping the backbone initially frozen for 3 epochs) and with a base learning rate of the order of 1e-3. In order to improve the flexibility of the model, **data augmentation** (i.e. horizontal flips, random crops, color transformations, etc.) has been applied to the training images and the **loss function has been weighted** with the positive ratios of each category to compensate from any possible label imbalance.
 
+## TODO
+
+- [ ] Provide detailed model performance metrics (per category metrics, confusion matrices, hyperparameter analysis, etc.).
+
+- [ ] Add a small partition of the original dataset to test the model (i.e. 80% training set, 15% validation set and 15% test set).
+
+- [ ] Train more complex CNN architectures such as ResNet-34 or ResNet-50 (or even other families such as ConvNeXT).
+
+- [ ] Develop a web/app interface to use the trained model to predict clouds from user images.
+
+- [ ] Train the model with much bigger datasets:
+    - [TJNU Ground based Cloud Dataset (GCD) [3]](https://github.com/shuangliutjnu/TJNU-Ground-based-Cloud-Dataset) --> 19000 images
+    - [TJNU Large-scale Multimodal Ground-based Cloud Database (LMGCD)](https://github.com/shuangliutjnu/TJNU-Large-scale-Multimodal-Ground-based-cloud-Database) --> 10000 images
+    - [HuaYun BJUT MIP Cloud Dataset (HBMCD) [4]](https://github.com/SadaharuZL/HuaYun-BJUT-MIP-Cloud-Dataset/tree/master) --> 25119 images
+
 ## References
 
 1) Zhang, J. L., Liu, P., Zhang, F., & Song, Q. Q. (2018). CloudNet: Ground‐based cloud classification with deep convolutional neural network. *Geophysical Research Letters*, 45, 8665–8672. DOI: https://doi.org/10.1029/2018GL077787
 
 2) Li, S., Wang, M., Sun, S., Wu, J. & Zhuang, Z. (2023). CloudDenseNet: Lightweight ground-based cloud classification method for large-scale datasets based on reconstructed DenseNet. *Sensors (Basel)*, 23(18), 7957. DOI: https://doi.org/10.3390/s23187957
+
+3) Liu, S., Duan, L., Zhang, Z., Cao, X. & Durrani, T. S. (2022). Ground-based remote sensing cloud classification via context graph attention network.*IEEE Transactions on Geoscience and Remote Sensing*, 60, 1-11. DOI: https://doi.org/10.1109/TGRS.2021.3063255
+
+4) Zhang, L., Jia, K., Liu, P. & Fang, C. (2020). Cloud recognition based on lightweight neural network. *Asia-Pacific Signal and Information Processing Association Annual Summit and Conference (APSIPA ASC)*, 1033-1042. LINK: https://ieeexplore.ieee.org/document/9306413
