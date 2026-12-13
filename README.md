@@ -42,9 +42,9 @@ Given the small size of the dataset, a **transfer learning** technique has been 
 
 ## TODO
 
-- [ ] Provide detailed model performance metrics (per category metrics, confusion matrices, hyperparameter analysis, etc.).
+- [x] Add a small partition of the original dataset to test the model (i.e. 80% training set, 15% validation set and 15% test set).
 
-- [ ] Add a small partition of the original dataset to test the model (i.e. 80% training set, 15% validation set and 15% test set).
+- [ ] Provide detailed model performance metrics (per category metrics, confusion matrices, hyperparameter analysis, etc.).
 
 - [ ] Train more complex CNN architectures such as ResNet-34 or ResNet-50 (or even other families such as ConvNeXT).
 
