@@ -36,9 +36,11 @@ The dataset with which the CNN is trained is based on the [Cirrus Cumulus Stratu
 
 The model provided is currently based on the **ResNet** CNN architecture introduced by *Microsoft Research* in 2015. Particularly, it uses the **ResNet-18** version, which is the overall simplest and fastest one, and gives pretty accurate results. However, more complex and modern architectures can be used in the future to further improve the performance of the model.
 
-Provisionally, all the model construction and training is managed through [FastAi](https://github.com/fastai/fastai) python library, as its high level API makes quick experimentation very simple. However, the intention is to develope a much robust and clear code structure with [PyTorch](https://github.com/pytorch/pytorch).
+Provisionally, all the model construction and training is managed through [FastAi](https://github.com/fastai/fastai) python library, as its high level API makes quick experimentation very simple. However, the intention is to develop a much robust and clear code structure with [PyTorch](https://github.com/pytorch/pytorch).
 
-Given the small size of the dataset, a **transfer learning** technique has been used to properly train the model by fine-tuning a pretrained CNN (previously trained on *ImageNet*) for approximately 10 epochs in total (keeping the backbone initially frozen for 3 epochs) and with a base learning rate of the order of 1e-3. In order to improve the flexibility of the model, **data augmentation** (i.e. horizontal flips, random crops, color transformations, etc.) has been applied to the training images and the **loss function has been weighted** with the positive ratios of each category to compensate from any possible label imbalance.
+Given the small size of the dataset, **transfer learning** has been used to properly train the model by fine-tuning a pretrained CNN (previously trained on *ImageNet*) for approximately 20 epochs in total (keeping the backbone initially frozen for 3 epochs) and with a base learning rate of the order of 1e-3. With a simple RTX 2060 GPU, a Ryzen 5 3600X 6-core CPU and 32 GB of DDR4 RAM, the training process has idled at approximately 10 s/epoch.
+
+In order to improve the flexibility of the model, **data augmentation** (i.e. horizontal flips, random crops, color transformations, etc.) has been applied to the training images and the **loss function has been weighted** with the positive ratios of each category to compensate from any possible label imbalance.
 
 ## TODO
 
@@ -47,6 +49,8 @@ Given the small size of the dataset, a **transfer learning** technique has been 
 - [ ] Provide detailed model performance metrics (per category metrics, confusion matrices, hyperparameter analysis, etc.).
 
 - [ ] Train more complex CNN architectures such as ResNet-34 or ResNet-50 (or even other families such as ConvNeXT).
+
+- [ ] Refactor the code to mostly use PyTorch instead of the massive FastAI library.
 
 - [ ] Develop a web/app interface to use the trained model to predict clouds from user images.
 
