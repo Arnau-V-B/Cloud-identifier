@@ -40,7 +40,7 @@ Provisionally, all the model construction and training is managed through [FastA
 
 Given the small size of the dataset, **transfer learning** has been used to properly train the model by fine-tuning a pretrained CNN (previously trained on *ImageNet*) for approximately 20 epochs in total (keeping the backbone initially frozen for 3 epochs) and with a base learning rate of the order of 1e-3. With a simple RTX 2060 GPU, a Ryzen 5 3600X 6-core CPU and 32 GB of DDR4 RAM, the training process has idled at approximately 10 s/epoch.
 
-In order to improve the flexibility of the model, **data augmentation** (i.e. horizontal flips, random crops, color transformations, etc.) has been applied to the training images and the **loss function has been weighted** with the positive ratios of each category to compensate from any possible label imbalance.
+In order to improve the flexibility of the model, **data augmentation** (i.e. horizontal flips, random crops, color transformations, etc.) has been applied to the training images and the **loss function has been weighted** with the positive ratios of each category to compensate from any possible label imbalance. Also, **Test Time Augmentation (TTA)** can be applied at inference to potencially improve the accuracy of the model without retraining.
 
 ## TODO
 
